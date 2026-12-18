@@ -142,8 +142,8 @@ test('index.html download CTA uses direct Setup EXE download without target=_bla
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
   const primaryMatch = html.match(/<a[^>]*id="download-primary-btn"[^>]*>/);
   assert.ok(primaryMatch, 'Missing #download-primary-btn');
-  assert.match(primaryMatch[0], /releases\/download\/v1\.2\.2\/Dilan-Setup-1\.2\.2\.exe/);
-  assert.match(primaryMatch[0], /download="Dilan-Setup-1\.2\.2\.exe"/);
+  assert.match(primaryMatch[0], /releases\/download\/v1\.2\.3\/Dilan-Setup-1\.2\.3\.exe/);
+  assert.match(primaryMatch[0], /download="Dilan-Setup-1\.2\.3\.exe"/);
   assert.doesNotMatch(primaryMatch[0], /target="_blank"/);
 });
 

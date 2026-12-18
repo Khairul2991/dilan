@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "app": "Dilan",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "platform": "windows-x64",
-  "publishedAt": "2026-12-11T09:12:25Z",
-  "downloadUrl": "https://github.com/Khairul2991/dilan/releases/download/v1.2.2/Dilan-Setup-1.2.2.exe",
-  "assetName": "Dilan-Setup-1.2.2.exe",
-  "assetSizeBytes": 15503360,
-  "releasePageUrl": "https://github.com/Khairul2991/dilan/releases/tag/v1.2.2",
+  "publishedAt": "2026-12-18T04:30:00Z",
+  "downloadUrl": "https://github.com/Khairul2991/dilan/releases/download/v1.2.3/Dilan-Setup-1.2.3.exe",
+  "assetName": "Dilan-Setup-1.2.3.exe",
+  "assetSizeBytes": 15509504,
+  "releasePageUrl": "https://github.com/Khairul2991/dilan/releases/tag/v1.2.3",
   "releasesListUrl": "https://github.com/Khairul2991/dilan/releases",
   "sha256": {
-    "installer": "44B5784D907310DE7E359FD93789E24C612A9AADBF0C6CB714CDB9E069344F19",
-    "zip": "763DD4112088339D4B05BD6FF7D49CA13097E614407B92C437F016D4D5C3D4E0",
-    "dilan.exe": "87942C675FF6FDE03ECD5F8BC2B574A3269EB75F0703D784620F2DAD55E8B1EC",
-    "app.so": "14A20ADCEC7C29392C9E057A102E39BF10E67AD593360599829A3615D5B5DA79"
+    "installer": "BFAA1F540D9C3B6D9306D27A05B9D4E6DCFE41E8A6CB7D4DC5A7A8C2308C4F7D",
+    "zip": "0A4852ACBACE0E83AE4BCCCE8E9FBCF7CA111BBAAC76A21ACA31FEF7747B8C57",
+    "dilan.exe": "4675C06CEE2059806AE4CEE0DD4745A069D8A2462E6805F6C0F1A4F701316CF0",
+    "app.so": "D89DF500571DBC07D7D4F6232E62106A108D9BD8AA1C81AC1311DE3AA9F30468"
   },
   "releaseNotes": {
-    "id": "Rilis v1.2.2: Perbaikan glitch hover pertama Dynamic Island (swapchain DPI aktual + 1-frame warm-up), filter lirik palsu media sosial (Instagram/TikTok/klip pendek), serta optimasi memori pergantian tab (unload dinamis d3dcompiler_47.dll, IDXGIDevice3::Trim, pelepasan PDH GPU saat idle, dan transisi tab terkomposisi tanpa saveLayer).",
-    "en": "Release v1.2.2: Smooth first-ever Dynamic Island hover expand (live-DPI swapchain pre-allocation + 1-frame raster warm-up), social-media false-positive lyrics filtering (Instagram/TikTok/short clips), and tab-switching memory optimization (dynamic d3dcompiler_47.dll unload, IDXGIDevice3::Trim, idle GPU PDH release, and composited tab transitions without per-frame saveLayers)."
+    "id": "Rilis v1.2.3: Pemulihan otomatis ukuran & efek Liquid Glass Dynamic Island setelah keluar game fullscreen (forwarding WM_DPICHANGED + reset DXGI Desktop Duplication), status tombol Clipboard bertahan lintas restart Windows dengan penjelasan lokal/non-cloud yang jelas, serta perombakan UX tab Agents AI (sakelar induk Jembatan Agen, banner pengaktifan cepat, dan 4 status kartu agen yang tegas).",
+    "en": "Release v1.2.3: Automatic Dynamic Island sizing & Liquid Glass recovery after exiting fullscreen games (WM_DPICHANGED forwarding + DXGI Desktop Duplication health reset), persistent Clipboard toggle across Windows restarts with clearer local-only (non-cloud) wording, and redesigned Agents AI Settings UX (clear Agent Bridge master switch, quick-enable banner, and 4 distinct agent card states)."
   }
 }
