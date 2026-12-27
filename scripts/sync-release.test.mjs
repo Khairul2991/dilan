@@ -367,3 +367,56 @@ test('all landing sections occupy full 100dvh with y=0 scroll alignment', () => 
     assert.match(html, new RegExp(`<section class="${cls}" id="${id}"`));
   }
 });
+
+test('landing page defaults to English and omits the footer update manifest link', () => {
+  const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<title>Dilan - Dynamic Island for Windows<\/title>/);
+  assert.match(html, /<div class="lang-toggle" data-lang="en"/);
+  assert.match(html, /data-lang-set="id" aria-pressed="false"/);
+  assert.match(html, /data-lang-set="en" aria-pressed="true"/);
+
+  const footerMatch = html.match(/<footer class="footer">[\s\S]*?<\/footer>/);
+  assert.ok(footerMatch, 'Missing footer');
+  assert.doesNotMatch(footerMatch[0], /update\/latest\.json/);
+  assert.doesNotMatch(footerMatch[0], /footer\.manifest/);
+
+  const docListeners = new Map();
+  const documentObj = {
+    documentElement: { lang: 'en' },
+    title: '',
+    activeElement: null,
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: (type, fn) => {
+      if (!docListeners.has(type)) docListeners.set(type, []);
+      docListeners.get(type).push(fn);
+    },
+  };
+  const ctx = {
+    window: {
+      location: { protocol: 'file:', href: 'https://khairul2991.github.io/dilan/' },
+      scrollY: 0,
+      localStorage: { getItem: () => null, setItem: () => {} },
+      addEventListener: () => {},
+      matchMedia: () => ({ matches: true }),
+      document: documentObj,
+    },
+    document: documentObj,
+    navigator: {},
+    requestAnimationFrame: (fn) => fn(),
+    setTimeout: () => 1,
+    clearTimeout: () => {},
+    URL,
+    WeakMap,
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'assets/i18n.js'), 'utf8'), ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(rootDir, 'assets/site.js'), 'utf8'), ctx);
+  for (const fn of docListeners.get('DOMContentLoaded') || []) fn();
+
+  assert.equal(documentObj.documentElement.lang, 'en');
+  assert.equal(documentObj.title, 'Dilan - Dynamic Island for Windows');
+  assert.equal(Object.prototype.hasOwnProperty.call(ctx.window.DILAN_I18N.en, 'footer.manifest'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(ctx.window.DILAN_I18N.id, 'footer.manifest'), false);
+});

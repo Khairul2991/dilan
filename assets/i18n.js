@@ -146,8 +146,7 @@ window.DILAN_I18N = {
     'contact.ctaSend': 'Kirim lewat Email',
     'contact.openingMail': 'Membuka aplikasi email ke auni4040@gmail.com...',
 
-    'footer.tagline': 'Aplikasi Dynamic Island untuk Windows.',
-    'footer.manifest': 'Manifest Update'
+    'footer.tagline': 'Aplikasi Dynamic Island untuk Windows.'
   },
 
   en: {
@@ -296,7 +295,6 @@ window.DILAN_I18N = {
     'contact.ctaSend': 'Send via Email',
     'contact.openingMail': 'Opening your email app to auni4040@gmail.com...',
 
-    'footer.tagline': 'Dynamic Island desktop app for Windows.',
-    'footer.manifest': 'Update Manifest'
+    'footer.tagline': 'Dynamic Island desktop app for Windows.'
   }
 };

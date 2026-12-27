@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var DEFAULT_LANG = 'id';
+  var DEFAULT_LANG = 'en';
   var STORAGE_KEY = 'dilan_web_lang';
   var RELEASE_CACHE_KEY = 'dilan_web_release_cache_v2';
   var RELEASE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -26,7 +26,7 @@
   };
 
   function dict(lang) {
-    return (window.DILAN_I18N && window.DILAN_I18N[lang]) || window.DILAN_I18N.id;
+    return (window.DILAN_I18N && window.DILAN_I18N[lang]) || window.DILAN_I18N.en;
   }
 
   function t(key) {
@@ -184,7 +184,7 @@
   }
 
   function applyLanguage(lang, persist) {
-    currentLang = lang === 'en' ? 'en' : 'id';
+    currentLang = lang === 'id' ? 'id' : 'en';
 
     var toggle = document.querySelector('.lang-toggle');
     if (toggle) {
